@@ -34,8 +34,7 @@ Item {
 
   Keys.onPressed: function(event) {
     var step = Keyboard.arrowStep(event.key)
-    if (step === 0) return
-    root.moveFocus(step)
+    if (step !== 0) root.moveFocus(step)
     event.accepted = true
   }
 

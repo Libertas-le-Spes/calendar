@@ -4,8 +4,14 @@ import qs.Ui
 import "../.."
 
 Item {
+  id: scene
+
   width: 400
   height: 300
+
+  property int leakedKeys: 0
+
+  Keys.onPressed: function(event) { scene.leakedKeys++ }
 
   Button {
     id: before
@@ -42,6 +48,7 @@ Item {
       canceledSpy.clear()
       firstSpy.clear()
       secondSpy.clear()
+      scene.leakedKeys = 0
       dialog.opened = false
       elsewhere.forceActiveFocus()
       dialog.opened = true
@@ -93,6 +100,13 @@ Item {
       verify(dialog.buttons[2].activeFocus)
       keyClick(Qt.Key_Left)
       verify(dialog.buttons[1].activeFocus)
+    }
+
+    function test_a_letter_does_not_reach_the_panel_behind_the_dialog() {
+      keyClick(Qt.Key_N)
+      keyClick(Qt.Key_J)
+      keyClick(Qt.Key_O)
+      compare(scene.leakedKeys, 0)
     }
 
     function pressFromEveryButton(key, modifiers) {
